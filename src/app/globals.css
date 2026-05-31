@@ -1,26 +1,167 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #2D5A1B;
+  --color-primary-light: #4A8C2A;
+  --color-accent: #8DB840;
+  --color-earth: #C4873A;
+  --color-sand: #F5EFE0;
+  --color-bark: #3B2A1A;
+  --color-white: #FDFCF8;
+  --color-muted: #7A8C6E;
+
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.375rem; /* 22px */
+  --text-2xl: 1.75rem; /* 28px */
+  --text-3xl: 2.25rem; /* 36px */
+  --text-4xl: 3rem; /* 48px */
+  --text-hero: 4.5rem; /* 72px */
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  --container-max: 1200px;
+  --container-padding: clamp(16px, 5vw, 64px);
+  --grid-gap: 32px;
+
+  --shadow-sm: 0 2px 8px rgba(45,90,27,0.08);
+  --shadow-md: 0 8px 24px rgba(45,90,27,0.12);
+  --shadow-lg: 0 24px 48px rgba(45,90,27,0.16);
+  
+  --radius-card: 16px;
+  --radius-button: 8px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-bark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-body), sans-serif;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body), sans-serif;
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Base text scales */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+.text-4xl { font-size: var(--text-4xl); }
+.text-hero { font-size: var(--text-hero); line-height: 1.1; }
+
+.section-padding {
+  padding: var(--space-3xl) 0;
+}
+
+/* Micro-animations and Utilities */
+.transition-base {
+  transition: all 0.3s ease;
+}
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+.button-primary:hover {
+  background-color: var(--color-primary-light);
+}
+
+.button-secondary {
+  background-color: var(--color-earth);
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+.button-secondary:hover {
+  filter: brightness(1.1);
+}
+
+.button-outline {
+  background-color: transparent;
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-white);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.button-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dot-pattern {
+  background-image: radial-gradient(var(--color-primary-light) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0;
+}
+
+.leaf-arc {
+  width: 100%;
+  height: 50px;
+  background-color: var(--color-white);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  margin-top: -25px;
+  position: relative;
+  z-index: 10;
 }
